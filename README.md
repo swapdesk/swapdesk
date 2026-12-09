@@ -23,8 +23,8 @@ at rest with a master password (AES-256-GCM under a scrypt-derived key).
 Encryption is recommended and offered on first run; a plaintext store
 remains available as an opt-out for headless use. Read
 [Known limitations](#known-limitations) before pasting in real API keys or
-swapping meaningful amounts. Bug reports welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)); for anything security-sensitive read
-[SECURITY.md](SECURITY.md) first.
+swapping meaningful amounts. Bug reports welcome (see [CONTRIBUTING.md](swapdesk/CONTRIBUTING.md)); for anything security-sensitive read
+[SECURITY.md](swapdesk/SECURITY.md) first.
 
 Typical flow: enable at least one provider in Settings (they all ship off),
 pick `BTC -> XMR`, enter an amount and your Monero address, hit Get best
@@ -34,7 +34,7 @@ shown unless the swap needs a memo, in which case it is deliberately
 suppressed so nobody scans an address without the memo attached. THORChain
 and Maya can't be polled at all and report Unknown; see their sections.
 
-See [CHANGELOG.md](CHANGELOG.md) for release history.
+See [CHANGELOG.md](swapdesk/CHANGELOG.md) for release history.
 
 ## Get it
 
@@ -47,13 +47,13 @@ checksums describe.
 
 ```bash
 git clone https://github.com/swapdesk/swapdesk.git
-cd swapdesk/SwapDesk
+cd swapdesk/swapdesk/SwapDesk
 ```
 
-The application lives in `SwapDesk/`, and every path in this README is
-relative to that folder. The exceptions sit at the repo root, one level up:
-this README, `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, `LICENSE` and
-`requirements-build.txt`.
+After cloning, the application lives in `swapdesk/SwapDesk/` relative to
+the checkout root. The launcher and build commands below are run from that
+application directory. The changelog, contribution and security guides,
+license, and build requirements live one level above it.
 
 ## Run it
 
@@ -434,7 +434,7 @@ Alpha software, these are known, not surprises:
   protected only by OS file permissions (chmod 600 / icacls), which is a
   "keep other users on this machine out," not a "safe if this machine is
   compromised" guarantee. See `secretbox.py`, `config.py`'s module
-  docstring, and [SECURITY.md](SECURITY.md).
+  docstring, and [SECURITY.md](swapdesk/SECURITY.md).
 - **The master password covers `config.json`, not `history.json`.**
   Encryption at rest applies to the provider credential store. Your local
   swap history is a separate file and stays plaintext either way: it links
@@ -523,7 +523,7 @@ outside this codebase).
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) for the private vulnerability disclosure
+See [SECURITY.md](swapdesk/SECURITY.md) for the private vulnerability disclosure
 process. Please don't open a public issue for anything that could put
 someone's funds or secrets at risk.
 
@@ -566,7 +566,7 @@ using an app like this, and what does/doesn't help:
 | Sent after the deposit window expired | `preflight.py` prints `expires_at`; once a deadline the app can read has passed, the deposit window withdraws its QR code and copy buttons | Providers that report no deadline, or one in an unrecognised format, get no lock; get a fresh quote if in doubt |
 | Wrong chain/network on your sending wallet | Provider-reported network name shown alongside the deposit address | Cannot inspect or control your wallet's actual broadcast network |
 | Tampered/fake build | `CHECKSUMS.sha256`, generated at package time and shipped inside each build (see above) | Proves file integrity, not source trustworthiness, only use the official repo |
-| Provider dishonesty / exit scam | Diversify across providers; start with small amounts; read [SECURITY.md](SECURITY.md) | Nothing client-side can verify a provider's actual on-chain behavior in advance |
+| Provider dishonesty / exit scam | Diversify across providers; start with small amounts; read [SECURITY.md](swapdesk/SECURITY.md) | Nothing client-side can verify a provider's actual on-chain behavior in advance |
 
 ## Troubleshooting
 
